@@ -165,7 +165,7 @@ agEvents.push(...n.flush());
 
 The normative AgJSON v1 specification lives here in **[`SPEC.md`](./SPEC.md)** and is
 rendered at **[silverprotocol.io/AgJSON](https://silverprotocol.io/AgJSON)**.
-Wire version `1.0.0-rc.9` — **Release candidate**: you can build on it today, but it can
+Wire version `1.0.0-rc.10` — **Release candidate**: you can build on it today, but it can
 still change before 1.0, also in ways that need a change in your code. Every revision arrives
 as a further release candidate (SPEC §15) with a note that says what changes and who has to
 act, and we want your framework's edge cases before 1.0.

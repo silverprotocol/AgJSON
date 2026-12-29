@@ -7,6 +7,10 @@
  * the public typescript-sdk repo where protocol/ does not exist) can resolve
  * a SPEC.md next to its schema.
  *
+ * The canonical spec is a set of files (SPEC.md and the files it names, see
+ * join-spec.mjs). A follower is ONE file: the set joined in one piece, so a
+ * gate that reads a follower reads every item and every note.
+ *
  * This script propagates the canonical spec to those followers.
  *
  *   node protocol/scripts/sync-spec.mjs           # copy canonical -> every follower
@@ -16,15 +20,15 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { joinSpec } from "./join-spec.mjs";
 
 const root = resolve(import.meta.dirname, "..", "..");
-const canonical = resolve(root, "protocol", "SPEC.md");
 
 // every SDK path that vendors a follower copy of the spec
 const followers = [resolve(root, "sdks", "typescript", "SPEC.md")];
 
 const check = process.argv.includes("--check");
-const src = await readFile(canonical, "utf8");
+const src = await joinSpec();
 
 let drift = false;
 for (const follower of followers) {
@@ -32,14 +36,14 @@ for (const follower of followers) {
   if (check) {
     const cur = await readFile(follower, "utf8").catch(() => null);
     if (cur !== src) {
-      console.error(`✗ ${rel} has drifted from the canonical protocol/SPEC.md`);
+      console.error(`✗ ${rel} has drifted from the canonical files of protocol/, joined`);
       drift = true;
     } else {
       console.log(`✓ ${rel} is in sync`);
     }
   } else {
     await writeFile(follower, src);
-    console.log(`✓ Synced ${rel} (${src.length} bytes) from protocol/SPEC.md`);
+    console.log(`✓ Synced ${rel} (${src.length} bytes) from the files of protocol/, joined`);
   }
 }
 
